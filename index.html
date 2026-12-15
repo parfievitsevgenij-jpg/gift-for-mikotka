@@ -604,6 +604,7 @@
 <script>
   const card = document.getElementById('card');
   const note = document.getElementById('note');
+  const gift = document.getElementById('gift');
 
   function playMusic() {
     try {
@@ -657,22 +658,28 @@
     playMusic();
     spawnConfetti(45);
     setTimeout(() => {
-      if (!document.getElementById('finalScreen').classList.contains('show')) {
-        document.getElementById('finalScreen').classList.add('show');
+      const fs = document.getElementById('finalScreen');
+      if (fs && !fs.classList.contains('show')) {
+        fs.classList.add('show');
         spawnConfetti(50);
       }
     }, 18000);
   }
 
-  document.getElementById('crown').addEventListener('click', () => {
+  window.openGift = openGift;
+  if (gift) gift.addEventListener('click', openGift);
+
+  const crown = document.getElementById('crown');
+  if (crown) crown.addEventListener('click', () => {
     if (!opened) return;
-    document.getElementById('crown').classList.add('on-head');
+    crown.classList.add('on-head');
     setTimeout(() => spawnConfetti(15), 600);
   });
 
-  note.addEventListener('click', () => note.classList.toggle('flipped'));
+  if (note) note.addEventListener('click', () => note.classList.toggle('flipped'));
 
-  document.getElementById('secretFlake').addEventListener('click', () => {
+  const sf = document.getElementById('secretFlake');
+  if (sf) sf.addEventListener('click', () => {
     spawnConfetti(70);
     if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
   });
@@ -689,8 +696,10 @@
     '✦ кола с тобой всегда вкуснее ✦',
     '✦ в твоих гачах всегда падает 5★ ✦'
   ];
-  document.getElementById('gachaBtn').addEventListener('click', () => {
+  const gb = document.getElementById('gachaBtn');
+  if (gb) gb.addEventListener('click', () => {
     const r = document.getElementById('gachaRes');
+    if (!r) return;
     r.classList.remove('show');
     setTimeout(() => {
       r.textContent = compliments[Math.floor(Math.random() * compliments.length)];
@@ -699,9 +708,10 @@
     }, 200);
   });
 
-  document.getElementById('finalClose').addEventListener('click', () => {
+  const fc = document.getElementById('finalClose');
+  if (fc) fc.addEventListener('click', () => {
     document.getElementById('finalScreen').classList.remove('show');
   });
 </script>
 </body>
-</html>
+    </html>
